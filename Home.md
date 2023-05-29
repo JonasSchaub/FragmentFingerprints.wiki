@@ -1,6 +1,6 @@
 ## Example initialization and use of the FragmentFingerprinter
 At this point, an example of how to use the library should be given.
-To create an example, the 20 most represented functional groups of 407270 natural products were identified. The natural products were obtained from the Coconut database. These 20 identified functional groups were set as user-defined key fragments. Then, the functional groups of the example molecule veratrum aldehyde were identified. Based on these key fragments and molecule fragments, the bit and count fingerprint was generated.
+To create an example, the 20 most frequently represented functional groups of 407270 natural products were identified using the ErtlFunctionalGroupsFinder [1]. The natural products were obtained from the Coconut database [2]. These 20 identified functional groups were set as user-defined key fragments. Then, the functional groups of the example molecule veratrum aldehyde were identified. Based on these key fragments and molecule fragments, the bit and count fingerprint was generated.
 
 1. The first step is to define the user-defined key fragments and pass them to the fingerprinter during initialization. Below is a small example presented:
 <br> _user-defined key fragments of the most represented 20 functional groups in 407270 natural products_<br>
