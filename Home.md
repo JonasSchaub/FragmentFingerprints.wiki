@@ -1,24 +1,33 @@
 ## Example initialization and use of the FragmentFingerprinter
 At this point, an example of how to use the library should be given.
+To create an example, the 15 most represented functional groups of 407270 natural products were identified from the coconut database. These 15 identified functional groups were set as user-defined key fragments. Then, the functional groups of the example molecule veratrum aldehyde were identified. Based on these key fragments and molecule fragments, the bit and count fingerprint was generated.
 
 1. The first step is to define the user-defined key fragments and pass them to the fingerprinter during initialization. Below is a small example presented:
-<br> _user-defined key fragments_<br>
+<br> _user-defined key fragments of the most represented 15 functional groups in 407270 natural products_<br>
 <code> ArrayList<String> tmpKeyFragments = new ArrayList<>();
 <br>tmpKeyFragments.add("[H]OC");
-<br>tmpKeyFragments.add("CCCC");
-<br>tmpKeyFragments.add("c1ccc(cc1)C");
-<br>tmpKeyFragments.add("C");
-<br>tmpKeyFragments.add("c1ccc2c(c1)CCC3C2CCC4(C)CCCC34");
-<br>tmpKeyFragments.add("CC");
-<br>tmpKeyFragments.add("O=CC=C"); </code>
+<br>tmpKeyFragments.add("*O*");
+<br>tmpKeyFragments.add("[H]Oc);
+<br>tmpKeyFragments.add("C=C");
+<br>tmpKeyFragments.add("*OC(*)=O");
+<br>tmpKeyFragments.add("*n(*)*");
+<br>tmpKeyFragments.add("*C(=O)N(*)*");
+<br>tmpKeyFragments.add("*OCO*");
+<br>tmpKeyFragments.add("*o*");
+<br>tmpKeyFragments.add("O=[cH2]");
+<br>tmpKeyFragments.add("*C(*)=O");
+<br>tmpKeyFragments.add("*C(=O)O[H]");
+<br>tmpKeyFragments.add("*N(*)*");
+<br>tmpKeyFragments.add("*F");
+<br>tmpKeyFragments.add("*N(*)[H]"); </code>
 <br> _initialiation the fingerprinter with the key fragments_<br>
  <code>FragmentFingerprinter tmpFragmentFingerprinter = new FragmentFingerprinter(tmpKeyFragments); </code>
 2. Next, molecule fragments are defined and passed to the respective method for generating the bit or count fingerprint.
-<br>_molecule fragments_<br>
+<br>_molecule fragments (here: functional groups of veratrum aldehyde)_<br>
 <code> <br>ArrayList<String> tmpMoleculeFragments = new ArrayList<>();
-<br>tmpMoleculeFragments.add("CC");
-<br>tmpMoleculeFragments.add("C=C");
-<br>tmpMoleculeFragments.add("O=CC=C");  </code>
+<br>tmpMoleculeFragments.add("*C("*")=O");
+<br>tmpMoleculeFragments.add("*O*");
+<br>tmpMoleculeFragments.add("*Cl");  </code>
 <br> _method call to create the bit fingerprint_<br>
 <code>IBitFingerprinter tmpBitFingerprint = tmpFragmentFingerprinter.getBitFingerprint(tmpMoleculeFragments);
  tmpBitFingerprint.cardinality(); // returns 2: the number of positive bits.  </code>
