@@ -6,11 +6,11 @@ To create an example, the 15 most represented functional groups of 407270 natura
 <br> _user-defined key fragments of the most represented 15 functional groups in 407270 natural products_<br>
 <code> ArrayList<String> tmpKeyFragments = new ArrayList<>();
 <br>tmpKeyFragments.add("[H]OC");
-<br>tmpKeyFragments.add("*O*");
+<br>tmpKeyFragments.add("&ast;O&ast;");
 <br>tmpKeyFragments.add("[H]Oc);
 <br>tmpKeyFragments.add("C=C");
-<br>tmpKeyFragments.add("*OC(*)=O");
-<br>tmpKeyFragments.add("*n(*)*");
+<br>tmpKeyFragments.add("&ast;OC(&ast;)=O");
+<br>tmpKeyFragments.add("&ast;n(&ast;)&ast;");
 <br>tmpKeyFragments.add("*C(=O)N(*)*");
 <br>tmpKeyFragments.add("*OCO*");
 <br>tmpKeyFragments.add("*o*");
