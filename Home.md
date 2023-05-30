@@ -32,18 +32,23 @@ To create an example, the 20 most frequently represented functional groups of 40
 
 2. Next, molecule fragments are defined and passed to the respective fragment fingerprinter method for generating the bit or count fingerprint:
 <br></br>
-<br>_//molecule fragments (here: functional groups of veratrum aldehyde)_<br>
-<code>ArrayList<String> tmpMoleculeFragments = new ArrayList<>(3);
-<br>tmpMoleculeFragments.add("&ast;C(&ast;)=O");
-<br>tmpMoleculeFragments.add("&ast;O&ast;");
-<br>tmpMoleculeFragments.add("&ast;Cl");</code>
+<br>_//molecule fragments in a list to create the bit fingerprint (here: functional groups of veratrum aldehyde)_<br>
+<code>ArrayList<String> tmpMoleculeFragmentsList = new ArrayList<>();
+<br>tmpMoleculeFragmentsList.add("&ast;C(&ast;)=O");
+<br>tmpMoleculeFragmentsList.add("&ast;O&ast;");
+<br>tmpMoleculeFragmentsList.add("&ast;Cl");</code>
 <br></br>
 <br>_//method call to create the bit fingerprint_<br>
-<code>IBitFingerprinter tmpBitFingerprint = tmpFragmentFingerprinter.getBitFingerprint(tmpMoleculeFragments);
-<br>tmpBitFingerprint.cardinality(); //returns 3, the number of positive bits.</code>
+<code>IBitFingerprinter tmpBitFingerprint = tmpFragmentFingerprinter.getBitFingerprint(tmpMoleculeFragmentsList);
+<br>tmpBitFingerprint.cardinality(); _//returns 3, the number of positive bits._
+<br> tmpFragmentFingerprinter.getBitArray(tmpMoleculeFragmentsList); 
+<br> // _returns bit fingerprint of veratrum aldehyde: [0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]_ </code>
 <br></br>
-<br>_//method call to create the count fingerprint_<br>
-<code>ICountFingerprinter tmpCountFingerprint = tmpFragmentFingerprinter.getCountFingerprint(tmpMoleculeFragments);
-<br>tmpCountFingerprint.getCount(16) //returns 1, the count value in position 16</code>
+<br>_//molecule fragments and their frequencies in a HashMap to create the count fingerprint (here: functional groups of veratrum aldehyde and their frequencies)_<br>
+<code>HashMap<String, Integer> tmpMoleculeFragmentsToFrequenciesMap = new HashMap<>();
+<br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;C(&ast;)=O", 1);
+<br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;O&ast;", 2);
+<br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;Cl", 2);<code>
 <br></br>
-<br>The frequency for the fragment &ast;Cl is one, because it is present in the molecule fragment list only once.
+
+
