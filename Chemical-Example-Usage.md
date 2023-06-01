@@ -1,4 +1,4 @@
-# Chemical Example Usage
+## Chemical Example Usage
 
 The intended use case of the fragment fingerprinter functionality is to encode the presence and absence of substructures in a given molecule that result from a molecular fragmentation study, i.e. the algorithmic extraction of specific substructures from input molecules. These substructures are automatically extracted and can be represented by different string-based molecular structure encodings, like SMILES or InChI. Other key-based substructure fingerprint functionalities require SMARTS strings as inputs and are therefore not as ubiquitously applicable as the fragment fingerprint for this purpose. 
 <br></br>
