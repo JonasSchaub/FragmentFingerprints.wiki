@@ -3,8 +3,8 @@ To create an example, the 20 most frequently represented functional groups of 40
 
 1. The first step is to define the user-defined key fragments and pass them to the fingerprinter during initialization:
 <br></br>
-<br>_//user-defined key fragments of the 20 most frequently identified functional groups in 407270 COCONUT natural products_<br>
-<code>ArrayList<String> tmpKeyFragments = new ArrayList<>(20);
+<br><code>//user-defined key fragments of the 20 most frequently identified functional groups in 407270 COCONUT natural products<br>
+<br>ArrayList<String> tmpKeyFragments = new ArrayList<>(20);
 <br>tmpKeyFragments.add("[H]OC");
 <br>tmpKeyFragments.add("&ast;O&ast;");
 <br>tmpKeyFragments.add("[H]Oc);
@@ -26,26 +26,26 @@ To create an example, the 20 most frequently represented functional groups of 40
 <br>tmpKeyFragments.add("[H]N([H])C");
 <br>tmpKeyFragments.add("&ast;Br");</code>
 <br></br>
-<br>_//initialization the fingerprinter with the key fragments_<br>
-<code>FragmentFingerprinter tmpFragmentFingerprinter = new FragmentFingerprinter(tmpKeyFragments);</code>
+<br><code>//initialization the fingerprinter with the key fragments<br>
+<br>FragmentFingerprinter tmpFragmentFingerprinter = new FragmentFingerprinter(tmpKeyFragments);</code>
 <br></br>
 
 2. Next, molecule fragments are defined and passed to the respective fragment fingerprinter method for generating the bit or count fingerprint:
 <br></br>
-<br>_//molecule fragments in a list to create the bit fingerprint (here: functional groups of veratrum aldehyde)_<br>
-<code>ArrayList<String> tmpMoleculeFragmentsList = new ArrayList<>();
+<br><code>//molecule fragments in a list to create the bit fingerprint (here: functional groups of veratrum aldehyde)<br>
+<br>ArrayList<String> tmpMoleculeFragmentsList = new ArrayList<>();
 <br>tmpMoleculeFragmentsList.add("&ast;C(&ast;)=O");
 <br>tmpMoleculeFragmentsList.add("&ast;O&ast;");
 <br>tmpMoleculeFragmentsList.add("&ast;Cl");</code>
 <br></br>
-<br>_//method call to create the bit fingerprint_<br>
-<code>IBitFingerprinter tmpBitFingerprint = tmpFragmentFingerprinter.getBitFingerprint(tmpMoleculeFragmentsList);
+<br><code>//method call to create the bit fingerprint<br>
+<br>IBitFingerprinter tmpBitFingerprint = tmpFragmentFingerprinter.getBitFingerprint(tmpMoleculeFragmentsList);
 <br>tmpBitFingerprint.cardinality(); _//returns 3, the number of positive bits._
 <br> tmpFragmentFingerprinter.getBitArray(tmpMoleculeFragmentsList); 
 <br> // _returns bit fingerprint of veratrum aldehyde: [0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]_ </code>
 <br></br>
-<br>_//molecule fragments and their frequencies in a HashMap to create the count fingerprint (here: functional groups of veratrum aldehyde and their frequencies)_<br>
-<code>HashMap<String, Integer> tmpMoleculeFragmentsToFrequenciesMap = new HashMap<>();
+<br><code>//molecule fragments and their frequencies in a HashMap to create the count fingerprint (here: functional groups of veratrum aldehyde and their frequencies)<br>
+<br>HashMap<String, Integer> tmpMoleculeFragmentsToFrequenciesMap = new HashMap<>();
 <br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;C(&ast;)=O", 1);
 <br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;O&ast;", 2);
 <br> tmpMoleculeFragmentsToFrequenciesMap.put("&ast;Cl", 2);<code>
