@@ -1,4 +1,4 @@
-# General Example Usage
+## General Example Usage
 At the very basic level, the fragment fingerprinter is a simple string matching-based functionality for creating bit and count vectors based on a set of initialisation strings that the fingerprinter checks given sets of strings for.
 <br></br>
 <br>The following illustrates this with a basic example:
