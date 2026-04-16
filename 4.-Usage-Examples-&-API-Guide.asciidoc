@@ -1,16 +1,10 @@
 = Fragment Fingerprints: Usage Examples & API Guide
 
-== Overview
-
-The `ExampleUsageTest` class demonstrates practical usage patterns for the Fragment Fingerprinter functionality. This document serves as a technical guide for developers implementing fragment-based molecular fingerprinting workflows. The library provides two complementary approaches: matrix-based batch processing for machine learning pipelines and real-world chemical data processing with automated fragmentation.
-
----
-
-== Test 1: Float Matrix Fingerprinting (`floatMatrixExampleUsageTest`)
+== Float Matrix Fingerprinting
 
 === Purpose & Use Case
 
-This test demonstrates **batch processing of multiple molecules** using the `getFragmentsComponentsFloatMatrix()` method. It generates matrix representations of fingerprints suitable for:
+This example demonstrates **batch processing of multiple molecules** using the `getFragmentsComponentsFloatMatrix()` method. It generates matrix representations of fingerprints suitable for:
 
 * Machine learning feature extraction
 * Large-scale molecular similarity analysis
@@ -18,14 +12,7 @@ This test demonstrates **batch processing of multiple molecules** using the `get
 
 === Implementation Overview
 
-[source,java]
-----
-@Test
-public void floatMatrixExampleUsageTest() {
-    System.out.println("Float matrix example usage test:");
-----
-
-=== Step 1: Define Master Fragment List
+==== Step 1: Define Master Fragment List
 
 The fingerprinter requires a **canonical master list** of fragments that defines the fingerprint dimensionality and column indexing:
 
@@ -53,9 +40,9 @@ FragmentFingerprinter tmpFFp = new FragmentFingerprinter(tmpFingerprintMasterLis
 * Creates internal SMILES-to-position mapping for fast lookup
 * Fingerprint size = list length (10 in this example)
 
-=== Step 2: Prepare Fragment-Frequency Maps
+==== Step 2: Prepare Fragment-Frequency Maps
 
-Each molecule is represented as a `Map<String, Integer>` where keys are SMILES strings and values are occurrence counts:
+Each molecule is represented as a `Map<String, Integer>` where keys are SMILES strings and values are occurrence counts of the specific fragments of an individual molecule:
 
 [source,java]
 ----
@@ -78,10 +65,9 @@ tmpFragmentsFrequenciesMap.put("*I", 1);
 **Fragment Filtering Mechanism:**
 
 * Unknown fragments (*F, *I) are automatically ignored
-* Only mapped fragments (those in master list) are processed
-* This provides robustness against unrecognized substructures
+* Only mapped fragments (those in the master list) are processed
 
-=== Step 3: Initialize Output Matrices
+==== Step 3: Initialize Output Matrices
 
 Pre-allocate float matrices with appropriate dimensions:
 
@@ -100,7 +86,7 @@ tmpFragmentsMapsArray[0] = tmpFragmentsFrequenciesMap;
 * Columns must be ≥ fingerprint size
 * Excess columns (overhang) remain untouched—enabling memory reuse
 
-=== Step 4A: Bit-Array Fingerprinting Mode
+==== Step 4A: Bit-Array Fingerprinting Mode
 
 Binary presence/absence encoding (1.0f = present, 0.0f = absent):
 
@@ -108,7 +94,6 @@ Binary presence/absence encoding (1.0f = present, 0.0f = absent):
 ----
 tmpFFp.getFragmentsComponentsFloatMatrix(tmpFragmentsMapsArray, tmpDataMatrix, true);
 
-System.out.println("Matrix without overhang columns:");
 for (float[] tmpFloatArray : tmpDataMatrix) {
     System.out.println(Arrays.toString(tmpFloatArray));
 }
@@ -126,15 +111,15 @@ for (float[] tmpFloatArray : tmpDataMatrix) {
 * Presence/absence analysis
 * Simplified feature representations
 
-=== Step 4B: Count-Array Fingerprinting Mode
+==== Step 4B: Count-Array Fingerprinting Mode
 
 Preserves actual fragment frequencies:
 
 [source,java]
 ----
+//third parameter set to false to not binarize the fragment counts
 tmpFFp.getFragmentsComponentsFloatMatrix(tmpFragmentsMapsArray, tmpDataMatrix, false);
 
-System.out.println("Matrix without overhang columns BUT count array behavior:");
 for (float[] tmpFloatArray : tmpDataMatrix) {
     System.out.println(Arrays.toString(tmpFloatArray));
 }
@@ -152,7 +137,7 @@ for (float[] tmpFloatArray : tmpDataMatrix) {
 * Abundance-weighted similarity metrics
 * Quantitative structure-property relationships (QSPR)
 
-=== Step 5: Matrix Overhang Handling
+==== Step 5: Matrix Overhang Handling
 
 Demonstrates processing larger matrices with excess columns:
 
@@ -160,7 +145,6 @@ Demonstrates processing larger matrices with excess columns:
 ----
 tmpFFp.getFragmentsComponentsFloatMatrix(tmpFragmentsMapsArray, tmpDataMatrixWithOverhang, true);
 
-System.out.println("Matrix WITH overhang columns:");
 for (float[] tmpFloatArray : tmpDataMatrixWithOverhang) {
     System.out.println(Arrays.toString(tmpFloatArray));
 }
@@ -176,16 +160,16 @@ for (float[] tmpFloatArray : tmpDataMatrixWithOverhang) {
 
 * Columns 0-9 contain fingerprint values
 * Columns 10-14 remain unmodified (preserve existing data)
-* Enables combining multiple fingerprints in single matrix
+* Enables combining multiple fingerprints in single matrix or the inclusion of molecular descriptor values in the overhang columns
 * Reduces memory allocation overhead in batch pipelines
 
 ---
 
-== Test 2: Chemical Fragmentation Workflow (`chemicalExampleUsageTest`)
+== Chemical Fragmentation Workflow
 
 === Purpose & Use Case
 
-This test demonstrates **real-world molecular data processing** using actual chemical structures from the COCONUT natural products database. It illustrates:
+This example demonstrates how to use fragment fingerprints in a more flexible manner, when first fragmenting a structural data set and then using the results to define a fingerprint. This example uses chemical structures from the COCONUT natural products database. It illustrates:
 
 * Automated fragment extraction from molecular structures
 * Building domain-specific fingerprints from fragment analysis
@@ -193,32 +177,19 @@ This test demonstrates **real-world molecular data processing** using actual che
 
 === Implementation Overview
 
-[source,java]
-----
-@Test
-public void chemicalExampleUsageTest() throws Exception {
-----
+==== Step 1: Load Molecular Dataset
 
-=== Step 1: Load Molecular Dataset
+Import 100 molecules that contain a naphthalene substructure from an SD file (can be found in the resources folder of the library/repository; or you can use any other SD file):
 
-Import 100 naphthalene-containing molecules from an SDF file:
-
-[source,java]
-----
-InputStream tmpInputStream = ExampleUsageTest.class.getResourceAsStream(
-    "coconut_naphthalene_substructure_search_result.sdf");
-IteratingSDFReader tmpSDFReader = new IteratingSDFReader(
-    tmpInputStream, SilentChemObjectBuilder.getInstance());
-----
-
-**Alternative for local files:**
 [source,java]
 ----
 InputStream tmpInputStream = new FileInputStream(
     "\\path\\to\\coconut_naphthalene_substructure_search_result.sdf");
+IteratingSDFReader tmpSDFReader = new IteratingSDFReader(
+    tmpInputStream, SilentChemObjectBuilder.getInstance());
 ----
 
-=== Step 2: Configure Fragmentation Strategy
+==== Step 2: Configure Fragmentation Strategy
 
 Setup the fragmentation algorithm with appropriate parameters:
 
@@ -227,6 +198,7 @@ Setup the fragmentation algorithm with appropriate parameters:
 ExhaustiveFragmenter tmpFragmenter = new ExhaustiveFragmenter();
 // Default minimum fragment size is 6 (too large for short side chains)
 tmpFragmenter.setMinimumFragmentSize(1);
+tmpFragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
 
 // Use canonical SMILES for consistent representation
 SmilesGenerator tmpSmiGen = new SmilesGenerator(SmiFlavor.Unique);
@@ -235,11 +207,11 @@ HashMap<String, Integer> tmpFrequenciesMap = new HashMap<>(50, 0.75f);
 
 **Key Fragmentation Settings:**
 
-* **Fragmentation method**: ExhaustiveFragmenter breaks single non-ring bonds
+* **Fragmentation method**: ExhaustiveFragmenter breaks single, non-terminal, and non-ring bonds
 * **Minimum fragment size**: Set to 1 to capture short side chains
-* **Canonical representation**: SmiFlavor.Unique ensures consistent SMILES encoding
+* **Canonical representation**: SmiFlavor.Unique ensures consistent SMILES encoding (but without stereochemistry)
 
-=== Step 3: Extract and Count Fragments
+==== Step 3: Extract and Count Fragments
 
 Iterate through all molecules and collect fragment statistics:
 
@@ -269,7 +241,7 @@ while (tmpSDFReader.hasNext()) {
 . Convert fragment containers to unique SMILES
 . Accumulate frequency counts in map
 
-=== Step 4: Fragment Analysis and Filtering
+==== Step 4: Fragment Analysis and Filtering
 
 Display comprehensive fragment statistics and filter by occurrence threshold:
 
@@ -282,17 +254,16 @@ for (String tmpFragmentSmilesCode : tmpFrequenciesMap.keySet()) {
 }
 ----
 
-**Fragment Output (28 unique fragments found):**
+**Fragment Output (31 unique fragments found):**
 [source]
 ----
-28
-C=1C=CC=2C=CC=CC2C1: 20              (naphthalene core)
-O=CO: 8                             (formic acid fragment)
-OC=1C=CC=2C=CC=CC2C1: 6             (naphthol fragment)
-O=[S](=O)O: 5                       (sulfonic acid)
-BrC1=CC=CC=2C=CC=CC12: 4            (brominated naphthalene)
-OC1=CC=CC=2C=CC=CC12: 4             (naphthalene-1-ol)
-[... 22 more fragments with lower frequencies ...]
+31
+NN: 1
+O=N: 4
+BrC1=CC=CC=2C=CC=CC12: 6
+BrC=1C=CC2=CC(O)=CC=C2C1: 1
+O=CC1=CC=CC=2C=CC=CC12: 2
+[... 26 more fragments ...]
 ----
 
 **Filtering Step:**
@@ -307,9 +278,9 @@ for (String tmpFragment : tmpFrequenciesMap.keySet()) {
 }
 ----
 
-**Result:** Only 7 fragments appear >2 times and are retained for fingerprinting
+**Result:** Only 12 fragments appear >2 times and are retained for fingerprinting
 
-=== Step 5: Initialize Domain-Specific Fingerprinter
+==== Step 5: Initialize Domain-Specific Fingerprinter
 
 Create a naphthalene-specific fingerprinter from filtered fragments:
 
@@ -323,41 +294,46 @@ System.out.println(tmpNaphthaleneFingerprinter.getSize());
 **Output:**
 [source]
 ----
-7
+12
 ----
 
 **Selected Fragments (frequency > 2):**
 
-* C=1C=CC=2C=CC=CC2C1 (naphthalene core, 20 occurrences)
-* O=CO (formic acid, 8 occurrences)
-* OC=1C=CC=2C=CC=CC2C1 (naphthol, 6 occurrences)
-* O=[S](=O)O (sulfonic acid, 5 occurrences)
-* BrC1=CC=CC=2C=CC=CC12 (brominated naphthalene, 4 occurrences)
-* OC1=CC=CC=2C=CC=CC12 (naphthalene-1-ol, 4 occurrences)
-* ON=[CH3] (N-oxide variant, 3 occurrences) or similar
+* O=N
+* BrC1=CC=CC=2C=CC=CC12
+* OC=1C=CC=2C=CC=CC2C1
+* N#C
+* OC1=CC=CC=2C=CC=CC12
+* OC
+* O=CO
+* ON=C
+* C=1C=CC=2C=CC=CC2C1
+* O=S(=O)O
+* O=C
+* NC
 
-=== Step 6: Generate Fingerprint for Target Molecule
+==== Step 6: Generate Fingerprint for Target Molecule
 
-Process a specific compound (3-hydroxy-2-naphthoic acid) and generate its fingerprint:
+Process a specific compound (3,7-dihydroxy-2-naphtoic acid) and generate its fingerprint:
 
 [source,java]
 ----
-String tmpCNP0437667SmilesString = "O=C(O)C1=CC=2C=CC=CC2C=C1O";
+String tmpCNP0525434SmilesString = "O=C(O)C1=CC2=CC(O)=CC=C2C=C1O";
 SmilesParser tmpSmiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
 
-tmpFragmenter.generateFragments(tmpSmiPar.parseSmiles(tmpCNP0437667SmilesString));
+tmpFragmenter.generateFragments(tmpSmiPar.parseSmiles(tmpCNP0525434SmilesString));
 IAtomContainer[] tmpFragments = tmpFragmenter.getFragmentsAsContainers();
 
-List<String> tmpCNP0437667Fragments = new ArrayList(10);
+List<String> tmpCNP0525434Fragments = new ArrayList(10);
 for (IAtomContainer tmpFragment : tmpFragments) {
-    tmpCNP0437667Fragments.add(tmpSmiGen.create(tmpFragment));
+    tmpCNP0525434Fragments.add(tmpSmiGen.create(tmpFragment));
 }
 
-IBitFingerprint tmpCNP0437667BitFP = 
-    tmpNaphthaleneFingerprinter.getBitFingerprint(tmpCNP0437667Fragments);
+IBitFingerprint tmpCNP0525434BitFP = 
+    tmpNaphthaleneFingerprinter.getBitFingerprint(tmpCNP0525434Fragments);
 ----
 
-=== Step 7: Display and Interpret Results
+==== Step 7: Display and Interpret Results
 
 Output fingerprint bits with their definitions:
 
@@ -365,33 +341,36 @@ Output fingerprint bits with their definitions:
 ----
 for (int i = 0; i < tmpNaphthaleneFingerprinter.getSize(); i++) {
     System.out.println(tmpNaphthaleneFingerprinter.getBitDefinition(i) + ": " + 
-        tmpCNP0437667BitFP.get(i));
+        tmpCNP0525434BitFP.get(i));
 }
 ----
 
 **Output:**
 [source]
 ----
-BrC1=CC=CC=2C=CC=CC12: false           (not present)
-OC=1C=CC=2C=CC=CC2C1: true            (naphthol fragment PRESENT)
-ONO: false                            (not present)
-OC1=CC=CC=2C=CC=CC12: false           (not present)
-O=CO: true                            (formic acid fragment PRESENT)
-O=[S](=O)O: false                     (not present)
-C=1C=CC=2C=CC=CC2C1: false            (not present - naphthalene core absent)
+O=N: false
+BrC1=CC=CC=2C=CC=CC12: false
+OC=1C=CC=2C=CC=CC2C1: false
+N#C: false
+OC1=CC=CC=2C=CC=CC12: false
+OC: false
+*O=CO: true*
+ON=C: false
+C=1C=CC=2C=CC=CC2C1: false
+O=S(=O)O: false
+O=C: false
+NC: false
 ----
 
-=== Step 8: Chemical Interpretation
+==== Step 8: Chemical Interpretation
 
 [source]
 ----
-3-hydroxy-2-naphthoic acid contains:
-✓ Naphthol fragment (OC=1C=CC=2C=CC=CC2C1)
+3,7-dihydroxy-2-naphthoic acid contains:
 ✓ Formic acid fragment (O=CO)
-✗ Pure naphthalene core not recovered
+✗ Naphthalene core not recovered
 
-Reason: The hydroxy group (-OH) is too small to survive fragmentation as an 
-independent fragment (below minimum fragment size threshold), thus the unsubstituted 
-naphthalene core is not generated.
+Reason: The hydroxy groups (-OH) are not cut off by the CDK ExhaustiveFragmenter, since their
+bonds are terminal; thus, the unsubstituted naphthalene core is not generated.
 ----
 
